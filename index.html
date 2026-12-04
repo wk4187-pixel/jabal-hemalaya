@@ -98,7 +98,7 @@ body {
   color: #9b1c1c;
   background: white;
   text-align: center;
-  font-size: 14px;
+  font-size: 16px;
   font-weight: bold;
 }
 
@@ -136,7 +136,10 @@ body {
   </button>
 
   <div id="result">
-    <img id="cardImage" alt="Employee ID Card">
+    <img
+      id="cardImage"
+      alt="Employee ID Card"
+    >
   </div>
 
   <div id="message"></div>
@@ -145,7 +148,7 @@ body {
 
 <script>
 
-// EMPLOYEE DATABASE - TOTAL 7 CARDS
+// EMPLOYEE DATABASE - TOTAL 9 CARDS
 
 const employees = {
 
@@ -182,12 +185,21 @@ const employees = {
   "JHI-11041": {
     name: "BILAL AKBAR JAN",
     image: "BilalAkbarJanJHI-11041.jpg"
+  },
+
+  "JHI-11056": {
+    name: "AMIR HAMID",
+    image: "AmirHamidJHI-11056.jpg"
+  },
+
+  "JHI-11057": {
+    name: "MUHAIB ULLAH",
+    image: "MuhaibUllahJHI-11057.jpg"
   }
 
 };
 
-
-// GET WEBSITE ELEMENTS
+// WEBSITE ELEMENTS
 
 const input = document.getElementById("cardNumber");
 
@@ -210,11 +222,7 @@ function showEmployeeCard() {
 
   message.style.display = "none";
 
-  // FIND EMPLOYEE
-
   const employee = employees[entered];
-
-  // INVALID CARD NUMBER
 
   if (!employee) {
 
@@ -226,10 +234,8 @@ function showEmployeeCard() {
     return;
   }
 
-  // DISPLAY CARD IMAGE
-
   cardImage.alt =
-    employee.name + " - Employee ID Card";
+    employee.name + " - Complete Employee ID Card";
 
   cardImage.onload = function() {
 
@@ -240,7 +246,7 @@ function showEmployeeCard() {
   cardImage.onerror = function() {
 
     message.textContent =
-      "Card image not found. Please check the image filename in GitHub.";
+      "Card image could not be loaded. Please check the JPG file name on GitHub.";
 
     message.style.display = "block";
 
