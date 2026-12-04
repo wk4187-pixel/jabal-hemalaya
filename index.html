@@ -136,10 +136,7 @@ body {
   </button>
 
   <div id="result">
-    <img
-      id="cardImage"
-      alt="Employee ID Card"
-    >
+    <img id="cardImage" alt="Employee ID Card">
   </div>
 
   <div id="message"></div>
@@ -148,7 +145,7 @@ body {
 
 <script>
 
-// EMPLOYEE DATABASE - TOTAL 6 CARDS
+// EMPLOYEE DATABASE - TOTAL 7 CARDS
 
 const employees = {
 
@@ -180,6 +177,11 @@ const employees = {
   "JHI-11033": {
     name: "BILAL AKBAR JAN",
     image: "BilalAkbarJanJHI-11033.jpg"
+  },
+
+  "JHI-11041": {
+    name: "BILAL AKBAR JAN",
+    image: "BilalAkbarJanJHI-11041.jpg"
   }
 
 };
@@ -224,7 +226,7 @@ function showEmployeeCard() {
     return;
   }
 
-  // DISPLAY CARD
+  // DISPLAY CARD IMAGE
 
   cardImage.alt =
     employee.name + " - Employee ID Card";
