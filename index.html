@@ -115,40 +115,40 @@ body {
 
 <main class="page">
 
+<img
+  class="design"
+  src="home.webp"
+  alt="Jabal Hemalaya For Inspections"
+>
+
+<input
+  id="cardNumber"
+  type="text"
+  placeholder=""
+  autocomplete="off"
+  autocapitalize="characters"
+>
+
+<button
+  id="showCard"
+  type="button"
+  aria-label="Show ID Card">
+</button>
+
+<div id="result">
   <img
-    class="design"
-    src="home.webp"
-    alt="Jabal Hemalaya For Inspections"
+    id="cardImage"
+    alt="Employee ID Card"
   >
+</div>
 
-  <input
-    id="cardNumber"
-    type="text"
-    placeholder=""
-    autocomplete="off"
-    autocapitalize="characters"
-  >
-
-  <button
-    id="showCard"
-    type="button"
-    aria-label="Show ID Card">
-  </button>
-
-  <div id="result">
-    <img
-      id="cardImage"
-      alt="Employee ID Card"
-    >
-  </div>
-
-  <div id="message"></div>
+<div id="message"></div>
 
 </main>
 
 <script>
 
-// EMPLOYEE DATABASE - TOTAL 9 CARDS
+// EMPLOYEE DATABASE
 
 const employees = {
 
@@ -195,6 +195,11 @@ const employees = {
   "JHI-11057": {
     name: "MUHAIB ULLAH",
     image: "MuhaibUllahJHI-11057.jpg"
+  },
+
+  "JHI-11089": {
+    name: "SHOAIB KHAN GUL SHAIZ KHAN",
+    image: "ShoaibKhanGulShaizKhanJHI-11089.jpg"
   }
 
 };
@@ -202,13 +207,9 @@ const employees = {
 // WEBSITE ELEMENTS
 
 const input = document.getElementById("cardNumber");
-
 const result = document.getElementById("result");
-
 const cardImage = document.getElementById("cardImage");
-
 const message = document.getElementById("message");
-
 
 // SHOW EMPLOYEE CARD
 
@@ -217,9 +218,7 @@ function showEmployeeCard() {
   const entered = input.value.trim().toUpperCase();
 
   result.style.display = "none";
-
   cardImage.removeAttribute("src");
-
   message.style.display = "none";
 
   const employee = employees[entered];
@@ -238,15 +237,13 @@ function showEmployeeCard() {
     employee.name + " - Complete Employee ID Card";
 
   cardImage.onload = function() {
-
     result.style.display = "block";
-
   };
 
   cardImage.onerror = function() {
 
     message.textContent =
-      "Card image could not be loaded. Please check the JPG file name on GitHub.";
+      "Card image could not be loaded. Please check the JPG filename.";
 
     message.style.display = "block";
 
@@ -256,33 +253,27 @@ function showEmployeeCard() {
 
 }
 
-
 // BUTTON CLICK
 
 document
   .getElementById("showCard")
   .addEventListener("click", showEmployeeCard);
 
-
-// ENTER KEY SEARCH
+// ENTER KEY
 
 input.addEventListener("keydown", function(event) {
 
   if (event.key === "Enter") {
-
     showEmployeeCard();
-
   }
 
 });
 
-
-// HIDE OLD RESULT WHEN INPUT CHANGES
+// HIDE OLD RESULT
 
 input.addEventListener("input", function() {
 
   result.style.display = "none";
-
   message.style.display = "none";
 
 });
